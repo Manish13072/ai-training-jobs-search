@@ -1,0 +1,20 @@
+{
+  "name": "ai-trainer-jobs",
+  "description": "Search open AI training, data annotation and model evaluation jobs on AI Trainer Board from your assistant. Adds a skill and the board's search connector.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AI Trainer Board",
+    "url": "https://aitrainerboard.com"
+  },
+  "homepage": "https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "ai-training",
+    "data-annotation",
+    "job-search",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://aitrainerboard.com/privacy",
+  "repository": "https://github.com/Manish13072/ai-trainer-jobs"
+}

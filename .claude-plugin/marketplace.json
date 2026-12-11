@@ -1,0 +1,15 @@
+{
+  "name": "aitrainerboard",
+  "description": "AI Trainer Board: search open AI training, data annotation and model evaluation jobs from your assistant.",
+  "owner": {
+    "name": "AI Trainer Board",
+    "url": "https://aitrainerboard.com"
+  },
+  "plugins": [
+    {
+      "name": "ai-trainer-jobs",
+      "source": "./",
+      "description": "Search open AI training, data annotation and model evaluation jobs on AI Trainer Board from your assistant."
+    }
+  ]
+}
