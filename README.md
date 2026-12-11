@@ -11,33 +11,65 @@ This repository holds two things that work together or apart:
 - **The board's search connector** (an MCP server at `https://search.aitrainerboard.com/mcp`), which gives the
   assistant a search tool. It is free and needs no account or key.
 
-## Install
+Neither part is tied to one assistant. The connector is a standard MCP server, and the skill follows the open
+[Agent Skills](https://agentskills.io) format.
 
-### Claude Code: skill and connector together
+## Works with
+
+| Assistant | Search connector | Skill |
+|---|---|---|
+| ChatGPT | Yes | No standalone skill upload is documented |
+| Codex (CLI, IDE extension, ChatGPT desktop app) | Yes | Yes |
+| Claude (web and desktop) | Yes | Yes |
+| Claude Code | Yes | Yes |
+| GitHub Copilot (VS Code and CLI) | Yes | Yes |
+| Cursor, Gemini CLI, Antigravity and other tools that read Agent Skills | Where the tool takes a remote MCP server | Yes |
+
+The connector alone is enough to search. The skill makes the answers more careful. Add either, or both.
+
+## Install the search connector
+
+The address is the same everywhere:
+
+```
+https://search.aitrainerboard.com/mcp
+```
+
+| Assistant | How |
+|---|---|
+| ChatGPT | Open chatgpt.com/plugins, press the plus button, choose Add custom MCP server and paste the address. Availability depends on your plan and workspace. |
+| Codex | `codex mcp add aitrainerboard --url https://search.aitrainerboard.com/mcp` |
+| Claude (web and desktop) | Customize → Connectors → Add → Add custom connector. Paste the address, choose "No sign-in", then Add. |
+| Claude Code | `claude mcp add --transport http aitrainerboard https://search.aitrainerboard.com/mcp` |
+| VS Code (GitHub Copilot) | Run "MCP: Add Server" from the Command Palette, choose HTTP and paste the address. |
+| Anything else | Paste the address wherever the tool takes a remote (HTTP) MCP server. No sign-in is needed. |
+
+## Install the skill
+
+**One command for most coding assistants**, using the GitHub CLI (2.90 or later; `gh skill` is in preview):
+
+```sh
+gh skill install Manish13072/ai-training-jobs-search ai-training-jobs --agent codex --scope user
+```
+
+Change `--agent` to your tool: `codex`, `github-copilot`, `claude-code`, `cursor`, `gemini-cli`, `antigravity` and
+about forty others (`gh skill install --help` lists them). Leave out `--scope user` to add it to the current project
+only.
+
+**By hand:** copy the `skills/ai-training-jobs` folder into your tool's skills folder. `~/.agents/skills/` is read by
+Codex, GitHub Copilot, Gemini CLI and Cursor; Claude Code reads `~/.claude/skills/`. The scripts need only Python 3.
+
+**Claude (web and desktop):** download `ai-training-jobs.zip` from the latest release, then Customize → Skills → + →
+Create skill → Upload a skill. Skills need code execution switched on in Settings → Capabilities.
+
+## Both at once, in Claude Code
+
+This repository is also a Claude Code plugin, which adds the skill and the connector together:
 
 ```sh
 claude plugin marketplace add Manish13072/ai-training-jobs-search
 claude plugin install ai-training-jobs@aitrainerboard
 ```
-
-Or, inside a session: `/plugin marketplace add Manish13072/ai-training-jobs-search`, then `/plugin install ai-training-jobs@aitrainerboard`.
-
-### Claude apps (web and desktop)
-
-1. Add the connector: Customize → Connectors → Add → Add custom connector, paste
-   `https://search.aitrainerboard.com/mcp`, choose "No sign-in", then Add.
-2. Optionally add the skill: download `ai-training-jobs.zip` from the latest release, then Customize → Skills → + →
-   Create skill → Upload a skill. Skills need code execution switched on in Settings → Capabilities.
-
-The connector alone is enough to search. The skill makes the answers more careful.
-
-### Other assistants
-
-- **Only the connector:** add `https://search.aitrainerboard.com/mcp` wherever your tool takes a remote MCP server.
-  [Step-by-step for ChatGPT, Codex and VS Code](https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant).
-- **Only the skill:** copy the `skills/ai-training-jobs` folder into your tool's skills folder (in Claude Code that is
-  `~/.claude/skills/`). It follows the [Agent Skills](https://agentskills.io) format and its script needs only
-  Python 3.
 
 ## Use
 

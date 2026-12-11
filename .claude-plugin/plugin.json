@@ -1,7 +1,7 @@
 {
   "name": "ai-training-jobs",
   "description": "Search open AI training, data annotation and model evaluation jobs on AI Trainer Board from your assistant. Adds a skill and the board's search connector.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "AI Trainer Board",
     "url": "https://aitrainerboard.com"
