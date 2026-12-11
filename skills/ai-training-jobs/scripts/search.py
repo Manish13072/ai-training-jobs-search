@@ -9,6 +9,7 @@ the stored copy says the role has closed, and the start of the matching text. Us
 The search matches by meaning, not by exact filters, and works from a copy of the site refreshed about once a day.
 """
 import argparse
+import html
 import json
 import sys
 import urllib.error
@@ -16,7 +17,7 @@ import urllib.request
 
 SEARCH_URL = "https://search.aitrainerboard.com/search"
 # The service refuses urllib's default User-Agent, so the script names itself.
-USER_AGENT = "ai-trainer-jobs-skill/1.0 (+https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant)"
+USER_AGENT = "ai-training-jobs-skill/1.0 (+https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant)"
 CLOSED_MARK = "This role has closed"
 
 
@@ -37,9 +38,9 @@ def pages(chunks):
         page = found.setdefault(
             url,
             {
-                "title": (item.get("metadata") or {}).get("title", ""),
+                "title": html.unescape((item.get("metadata") or {}).get("title", "")),
                 "url": url,
-                "summary": (item.get("metadata") or {}).get("description", ""),
+                "summary": html.unescape((item.get("metadata") or {}).get("description", "")),
                 "kind": "job" if "/jobs/" in url else "listing page",
                 "score": round(chunk.get("score", 0), 3),
                 "closed": False,

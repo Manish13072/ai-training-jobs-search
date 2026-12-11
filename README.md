@@ -1,4 +1,4 @@
-# AI trainer jobs: a job search for your AI assistant
+# AI training jobs: a job search for your AI assistant
 
 Ask your assistant for remote AI training, data annotation and model evaluation work, and it searches
 [AI Trainer Board](https://aitrainerboard.com), a job board that lists open roles from about ten platforms
@@ -6,7 +6,7 @@ Ask your assistant for remote AI training, data annotation and model evaluation 
 
 This repository holds two things that work together or apart:
 
-- **A skill** (`skills/ai-trainer-jobs`) that teaches an assistant how to search the board well and report honestly:
+- **A skill** (`skills/ai-training-jobs`) that teaches an assistant how to search the board well and report honestly:
   several short searches, listed pay only, closed roles left out, a link to each role.
 - **The board's search connector** (an MCP server at `https://search.aitrainerboard.com/mcp`), which gives the
   assistant a search tool. It is free and needs no account or key.
@@ -16,17 +16,17 @@ This repository holds two things that work together or apart:
 ### Claude Code: skill and connector together
 
 ```sh
-claude plugin marketplace add Manish13072/ai-trainer-jobs
-claude plugin install ai-trainer-jobs@aitrainerboard
+claude plugin marketplace add Manish13072/ai-training-jobs-search
+claude plugin install ai-training-jobs@aitrainerboard
 ```
 
-Or, inside a session: `/plugin marketplace add Manish13072/ai-trainer-jobs`, then `/plugin install ai-trainer-jobs@aitrainerboard`.
+Or, inside a session: `/plugin marketplace add Manish13072/ai-training-jobs-search`, then `/plugin install ai-training-jobs@aitrainerboard`.
 
 ### Claude apps (web and desktop)
 
 1. Add the connector: Customize → Connectors → Add → Add custom connector, paste
    `https://search.aitrainerboard.com/mcp`, choose "No sign-in", then Add.
-2. Optionally add the skill: download `ai-trainer-jobs.zip` from the latest release, then Customize → Skills → + →
+2. Optionally add the skill: download `ai-training-jobs.zip` from the latest release, then Customize → Skills → + →
    Create skill → Upload a skill. Skills need code execution switched on in Settings → Capabilities.
 
 The connector alone is enough to search. The skill makes the answers more careful.
@@ -35,7 +35,7 @@ The connector alone is enough to search. The skill makes the answers more carefu
 
 - **Only the connector:** add `https://search.aitrainerboard.com/mcp` wherever your tool takes a remote MCP server.
   [Step-by-step for ChatGPT, Codex and VS Code](https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant).
-- **Only the skill:** copy the `skills/ai-trainer-jobs` folder into your tool's skills folder (in Claude Code that is
+- **Only the skill:** copy the `skills/ai-training-jobs` folder into your tool's skills folder (in Claude Code that is
   `~/.claude/skills/`). It follows the [Agent Skills](https://agentskills.io) format and its script needs only
   Python 3.
 
@@ -71,7 +71,10 @@ You get a table of roles with the platform, the listed pay, who each is for, and
 curl "https://aitrainerboard.com/.well-known/search?q=physics+phd"
 
 # matching pages as JSON
-python3 skills/ai-trainer-jobs/scripts/search.py "physics phd" --max 10 --json
+python3 skills/ai-training-jobs/scripts/search.py "physics phd" --max 10 --json
+
+# one page of the board as plain text, with whether the role has closed
+python3 skills/ai-training-jobs/scripts/page.py /professions/physicists
 ```
 
 Send a User-Agent that names your client: the default one of Python's built-in urllib is refused.

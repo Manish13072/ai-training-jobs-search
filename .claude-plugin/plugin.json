@@ -1,5 +1,5 @@
 {
-  "name": "ai-trainer-jobs",
+  "name": "ai-training-jobs",
   "description": "Search open AI training, data annotation and model evaluation jobs on AI Trainer Board from your assistant. Adds a skill and the board's search connector.",
   "version": "1.0.0",
   "author": {
@@ -16,5 +16,5 @@
     "mcp"
   ],
   "privacyPolicyUrl": "https://aitrainerboard.com/privacy",
-  "repository": "https://github.com/Manish13072/ai-trainer-jobs"
+  "repository": "https://github.com/Manish13072/ai-training-jobs-search"
 }

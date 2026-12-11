@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "ai-trainer-jobs",
+      "name": "ai-training-jobs",
       "source": "./",
       "description": "Search open AI training, data annotation and model evaluation jobs on AI Trainer Board from your assistant."
     }
