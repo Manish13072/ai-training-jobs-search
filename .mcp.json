@@ -2,7 +2,7 @@
   "mcpServers": {
     "aitrainerboard": {
       "type": "http",
-      "url": "https://search.aitrainerboard.com/mcp"
+      "url": "https://aitrainerboard.com/mcp"
     }
   }
 }

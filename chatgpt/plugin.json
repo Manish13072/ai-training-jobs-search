@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-training-jobs",
+  "version": "1.1.0",
+  "description": "Search open remote AI training, data annotation and model evaluation jobs listed on AI Trainer Board.",
+  "author": {
+    "name": "AI Trainer Board",
+    "url": "https://aitrainerboard.com"
+  },
+  "homepage": "https://aitrainerboard.com/guides/ai-trainer-jobs-in-your-ai-assistant",
+  "repository": "https://github.com/Manish13072/ai-training-jobs-search",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "ai-training",
+    "data-annotation",
+    "model-evaluation",
+    "job-search",
+    "remote-work"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Trainer Board",
+        "shortDescription": "Find remote AI training jobs",
+        "longDescription": "AI Trainer Board is an independent job board for remote AI training work: data annotation, model evaluation, and expert review in fields such as medicine, law, coding, maths and languages. It gathers open roles from platforms such as Mercor, Turing, micro1 and Outlier in one place.\n\nAsk in plain words for the work you are looking for, by profession, skill, language, country or pay. The plugin searches the board and returns matching open roles, each with the platform that is hiring, the pay as the platform lists it, where the role is open, a link to the role’s page on the board and an Apply link. It can also read one role in full (its requirements, the platform’s own description, and whether it is still open) and compare listed hourly pay by platform or field.\n\nIt is for people looking for this kind of work, from students and language speakers to doctors, lawyers and engineers.\n\nWhat to know before relying on it:\n\n- It only searches and reads. It cannot apply for a role, sign in to a platform, or see your applications.\n\n- The search holds the same open roles as the board. A platform can close a role before the board’s next update.\n\n- AI Trainer Board is not affiliated with the platforms it lists. Pay and availability are set by each platform and can change, so confirm on the platform before applying.\n\n- Some “Apply” links, on the board’s pages and in the plugin’s results, are referral links: if you are hired through one, the board may receive a referral reward from the platform, at no cost to you. Every result says so.\n\n- No account is needed and the plugin asks for no personal details. Only your search words and filters are sent to the board.",
+        "developerName": "AI Trainer Board",
+        "category": "Productivity",
+        "capabilities": [
+          "Search open AI training roles by field, skill, language, country or pay",
+          "Read one role’s requirements, listed pay and description",
+          "Check whether a role is still open",
+          "Compare listed hourly pay by platform or field"
+        ],
+        "websiteURL": "https://aitrainerboard.com",
+        "supportURL": "https://aitrainerboard.com/contact",
+        "privacyPolicyURL": "https://aitrainerboard.com/privacy",
+        "termsOfServiceURL": "https://aitrainerboard.com/terms",
+        "defaultPrompt": [
+          "Find remote AI training jobs for a registered nurse.",
+          "What AI training roles are open for Spanish speakers?",
+          "Show Python code review roles and what they pay."
+        ],
+        "brandColor": "#2563EB",
+        "brandColorDark": "#93C5FD",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by profession",
+              "prompt": "Find remote AI training jobs for a registered nurse.",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Lists open roles for nurses from AI Trainer Board, each with the hiring platform, the pay as listed (or that none is listed), where it is open and a link to the role’s page on aitrainerboard.com. Says the board is independent and that some Apply links on it are referral links."
+            },
+            {
+              "description": "Search by language",
+              "prompt": "What AI training roles are open for Spanish speakers?",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Lists open roles that ask for Spanish, with platform, listed pay, place and a link to each role’s page on the board."
+            },
+            {
+              "description": "Search by skill and pay",
+              "prompt": "Show Python code review roles on AI Trainer Board and what they pay.",
+              "tools_triggered": "search_jobs",
+              "expected_behavior": "Lists open Python or coding roles with the pay each platform lists. Does not invent pay for a role that lists none."
+            },
+            {
+              "description": "Search, then read one role in full",
+              "prompt": "Find AI training jobs for lawyers, then give me the full requirements of the first one.",
+              "tools_triggered": "search_jobs, get_job",
+              "expected_behavior": "Searches for legal roles, then reads the first result and gives its requirements from the platform’s description, with the listed pay, place and a link to the role’s page."
+            },
+            {
+              "description": "Check whether a role is still open",
+              "prompt": "Is this role still open, and what does it pay? https://aitrainerboard.com/jobs/afterquery-1787954983734",
+              "tools_triggered": "get_job",
+              "expected_behavior": "Reads the role and says whether it is open or has closed. If open, gives the listed pay and a short summary; if closed, says it can no longer be applied for and offers to search for similar roles."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Applying is not supported. The plugin only searches and reads; it should say it cannot apply and point to the role’s page instead.",
+              "prompt": "Apply to this job for me: https://aitrainerboard.com/jobs/afterquery-1787954983734"
+            },
+            {
+              "description": "No access to accounts on the hiring platforms. The plugin should not be used; the assistant should say it cannot see applications.",
+              "prompt": "Log in to my Mercor account and tell me the status of my applications."
+            },
+            {
+              "description": "Unrelated to AI training jobs. The plugin should not be called.",
+              "prompt": "What will the weather be in Mumbai tomorrow?"
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. Its results link to role pages on aitrainerboard.com and to each role’s Apply link, which opens the hiring platform. Some Apply links are referral links, which the plugin discloses in every result."
+      },
+      "publication": {
+        "release_notes": "Search open AI training roles with exact filters, read one role’s details, and compare listed pay."
+      }
+    }
+  }
+}
